@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N distill_qwen4
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -m n
+# The Qwen4 test: official weights -> 4-bit GGUF -> few-shot on validation half A -> decision.
+# Needs results/baseline-Qwen3.5-9B-few_shot-val_a from jobs/eval.pbs.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) tmp=$TMPDIR"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+NAME=Qwen4-35B-A3B; G=models/gguf/$NAME-Q4_K_M.gguf; mkdir -p models/gguf
+SNAP=$(ls -d "$HF_HOME"/hub/models--Qwen--$NAME/snapshots/*/ | head -1); SNAP=${SNAP%/}
+if [ ! -f "$G" ]; then
+  # The 16-bit file is about 113 GB and temporary, so it stays in the job's scratch folder
+  $PY tools/llama.cpp/convert_hf_to_gguf.py "$SNAP" --outtype bf16 --no-mtp --outfile "$TMPDIR/$NAME-BF16.gguf" > logs/convert_$NAME.log 2>&1 \
+    || { tail -20 logs/convert_$NAME.log; exit 1; }
+  echo "[$(date)] converted: $(du -h "$TMPDIR/$NAME-BF16.gguf" | cut -f1)"
+  LD_LIBRARY_PATH="$LLAMA_LD" "$LLAMA_BIN/llama-quantize" "$TMPDIR/$NAME-BF16.gguf" "$G.part" Q4_K_M 16 > logs/quantize_$NAME.log 2>&1 \
+    || { tail -20 logs/quantize_$NAME.log; exit 1; }
+  mv "$G.part" "$G"
+fi
+echo "[$(date)] quantized: $(du -h "$G" | cut -f1)"
+OUT=results/baseline-$NAME-Q4_K_M-few_shot-val_a
+$PY src/evaluate.py --gguf "$G" --tokenizer "$SNAP/tokenizer-compat" --split val_a --prompt few_shot --out "$OUT" \
+  || { tail -20 "$OUT/server.log"; exit 1; }
+$PY src/gate.py results/baseline-Qwen3.5-9B-few_shot-val_a "$OUT" results/qwen4_decision.md
+echo "[$(date)] finished OK"

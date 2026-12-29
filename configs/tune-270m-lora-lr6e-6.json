@@ -1,0 +1,12 @@
+{
+ "run": "tune-270m-lora-lr6e-6",
+ "model": "google/gemma-3-270m-it",
+ "mode": "lora",
+ "lr": 6e-06,
+ "weight_decay": 0.01,
+ "target": "A",
+ "seed": 42,
+ "epochs": 1,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

@@ -1,0 +1,10 @@
+{
+ "run": "teacher-9b-lora-s43",
+ "model": "Qwen/Qwen3.5-9B",
+ "mode": "lora",
+ "target": "A",
+ "lr": 0.0002,
+ "seed": 43,
+ "epochs": 3,
+ "checkpointing": true
+}

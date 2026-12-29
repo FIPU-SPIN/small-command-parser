@@ -1,0 +1,17 @@
+{
+ "emr": 0.493979057591623,
+ "emr_by_tier": {
+  "tier_0_clean": 0.5329842931937173,
+  "tier_1_lexical": 0.387434554973822,
+  "tier_2_conversational": 0.5298429319371728,
+  "tier_3_cognitive": 0.5256544502617801
+ },
+ "field_accuracy": {
+  "action": 1.0,
+  "product": 0.493979057591623,
+  "quantity": 1.0
+ },
+ "valid_json": 1.0,
+ "tier1_copied": 0.020512820512820513,
+ "tier3_wrong_quantity": null
+}

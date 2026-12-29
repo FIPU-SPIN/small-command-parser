@@ -1,0 +1,15 @@
+{
+ "run": "tune-0.8b-P-s44",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "full",
+ "lr": 1e-06,
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "A",
+ "text": "P",
+ "seed": 44,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

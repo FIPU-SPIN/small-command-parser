@@ -1,0 +1,13 @@
+{
+ "run": "tune-0.8b-A-lr3e-6",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "full",
+ "lr": 3e-06,
+ "smoothing": 0.0,
+ "weight_decay": 0.01,
+ "target": "A",
+ "seed": 42,
+ "epochs": 3,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

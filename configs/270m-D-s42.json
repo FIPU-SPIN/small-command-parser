@@ -1,0 +1,15 @@
+{
+ "run": "270m-D-s42",
+ "model": "google/gemma-3-270m-it",
+ "mode": "full",
+ "lr": 1e-06,
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "D",
+ "seed": 42,
+ "train_split": "train",
+ "select_split": "val_a",
+ "teacher_answers": "results/teacher-Qwen4-35B-A3B-Q4_K_M-few_shot-train/outputs.jsonl"
+}

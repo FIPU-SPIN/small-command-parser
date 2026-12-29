@@ -1,0 +1,15 @@
+{
+ "run": "0.8b-C-s42",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "full",
+ "lr": 1e-06,
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "C",
+ "seed": 42,
+ "train_split": "train",
+ "select_split": "val_a",
+ "teacher_answers": "results/teacher-Qwen3.5-9B-few_shot-train/outputs.jsonl"
+}

@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N distill_train
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#PBS -m n
+# Train one run. Usage: qsub -N <short name> -v RUN=<name of configs/<name>.json> jobs/train.pbs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) run=$RUN"
+nvidia-smi --query-gpu=name,driver_version --format=csv
+$PY -c "import torch, transformers, peft, bitsandbytes; assert torch.cuda.is_available(), 'CUDA is not available'"
+$PY src/train.py "configs/$RUN.json"
+echo "[$(date)] finished OK"

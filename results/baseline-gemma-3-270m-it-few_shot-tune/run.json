@@ -1,0 +1,19 @@
+{
+ "inputs": 3820,
+ "seconds": 102.0,
+ "date": "2026-12-25T08:08:11",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "gemma-3-270m-it-BF16.gguf",
+ "tokenizer": "google/gemma-3-270m-it",
+ "split": "tune",
+ "prompt": "few_shot",
+ "llama_cpp": "b13638",
+ "server_args": "",
+ "file_mb": 542.835328,
+ "parameters": 268098176,
+ "bits_per_weight": 16.19810581628127
+}

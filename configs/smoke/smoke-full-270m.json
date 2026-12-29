@@ -1,0 +1,10 @@
+{
+ "run": "smoke-full-270m",
+ "target": "A",
+ "model": "google/gemma-3-270m-it",
+ "mode": "full",
+ "lr": 3e-05,
+ "seed": 42,
+ "epochs": 1,
+ "limit": 200
+}

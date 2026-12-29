@@ -1,0 +1,70 @@
+{
+ "note": "Chosen in the tuning runs, see results/tuning.md. Exactly one epoch, no epoch selection.",
+ "students_full": {
+  "Qwen/Qwen3.5-2B": {
+   "mode": "full",
+   "lr": 3e-07,
+   "epochs": 1,
+   "batch": 16,
+   "smoothing": 0.0,
+   "weight_decay": 0.1
+  },
+  "Qwen/Qwen3.5-0.8B": {
+   "mode": "full",
+   "lr": 1e-06,
+   "epochs": 1,
+   "batch": 16,
+   "smoothing": 0.0,
+   "weight_decay": 0.1
+  },
+  "google/gemma-3-270m-it": {
+   "mode": "full",
+   "lr": 1e-06,
+   "epochs": 1,
+   "batch": 16,
+   "smoothing": 0.0,
+   "weight_decay": 0.1
+  }
+ },
+ "students_lora": {
+  "Qwen/Qwen3.5-2B": {
+   "mode": "lora",
+   "lr": 2e-05,
+   "epochs": 1,
+   "batch": 16,
+   "weight_decay": 0.01
+  },
+  "Qwen/Qwen3.5-0.8B": {
+   "mode": "lora",
+   "lr": 6e-05,
+   "epochs": 1,
+   "batch": 16,
+   "weight_decay": 0.01
+  },
+  "google/gemma-3-270m-it": {
+   "mode": "lora",
+   "lr": 2e-05,
+   "epochs": 1,
+   "batch": 16,
+   "weight_decay": 0.01
+  }
+ },
+ "target_B": {
+  "temperature": 1.0,
+  "mix": 0.9,
+  "teachers": "five groups of 50 products, each labelled by a teacher trained on the other 200"
+ },
+ "teacher": {
+  "model": "Qwen/Qwen3.5-9B",
+  "mode": "lora",
+  "lr": 2e-05,
+  "epochs": 1,
+  "batch": 16,
+  "weight_decay": 0.01
+ },
+ "seeds": [
+  42,
+  43,
+  44
+ ]
+}

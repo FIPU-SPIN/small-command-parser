@@ -1,0 +1,19 @@
+{
+ "inputs": 4800,
+ "seconds": 151.9,
+ "date": "2026-12-28T13:16:28",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "0.8b-B-s45.gguf",
+ "tokenizer": "models/0.8b-B-s45",
+ "split": "test",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 1516.742304,
+ "parameters": 752393024,
+ "bits_per_weight": 16.12712777092415
+}

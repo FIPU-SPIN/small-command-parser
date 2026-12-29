@@ -1,0 +1,29 @@
+#!/bin/bash
+#PBS -N distill_eval
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -m n
+# Few-shot evaluation of untrained models at 16-bit.
+# Usage: qsub -v MODELS=org/a+org/b,SPLIT=val_a jobs/eval.pbs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+nvidia-smi --query-gpu=name,driver_version --format=csv
+mkdir -p models/gguf
+for M in ${MODELS//+/ }; do
+  N=${M##*/}; G=models/gguf/$N-BF16.gguf
+  if [ ! -f "$G" ]; then
+    SNAP=$($PY -c "from huggingface_hub import snapshot_download; print(snapshot_download('$M', allow_patterns=['*.json','*.safetensors','*.model','*.txt','*.jinja']))")
+    PYTHONPATH=src $PY -c "from evaluate import to_gguf; to_gguf('$SNAP', '$G.part')" > "logs/convert_$N.log" 2>&1
+    mv "$G.part" "$G"
+  fi
+  for S in ${SPLIT//+/ }; do
+    OUT="results/baseline-$N-few_shot-$S"
+    $PY src/evaluate.py --gguf "$G" --tokenizer "$M" --split "$S" --prompt few_shot --out "$OUT"
+  done
+done
+echo "[$(date)] finished OK"

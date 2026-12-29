@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N distill_quant
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -m n
+# Quantize trained models and score every file. Usage: qsub -v RUNS=<run>+<run>,SPLIT=val_b+test jobs/quantize.pbs
+# Splits that already have scores are skipped, so a job that failed technically can be submitted again.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+nvidia-smi --query-gpu=name,driver_version --format=csv
+$PY src/quantize.py --runs "$RUNS" --split "$SPLIT" --work "$TMPDIR"
+echo "[$(date)] finished OK"

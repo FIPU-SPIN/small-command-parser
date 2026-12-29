@@ -1,0 +1,19 @@
+{
+ "inputs": 2380,
+ "seconds": 232.9,
+ "date": "2026-12-25T16:33:07",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "tune-teacher-9b-lora-s42.gguf",
+ "tokenizer": "models/tune-teacher-9b-lora-s42",
+ "split": "val_a",
+ "prompt": "minimal",
+ "llama_cpp": "b13638",
+ "server_args": "",
+ "file_mb": 17920.69424,
+ "parameters": 8953803264,
+ "bits_per_weight": 16.011693544398163
+}

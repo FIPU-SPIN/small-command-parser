@@ -1,0 +1,19 @@
+{
+ "inputs": 2380,
+ "seconds": 455.5,
+ "date": "2026-12-25T01:44:57",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+ "tokenizer": "Qwen/Qwen4-35B-A3B/tokenizer-compat",
+ "split": "val_a",
+ "prompt": "few_shot",
+ "llama_cpp": "b13638",
+ "server_args": "",
+ "file_mb": 35521.117184,
+ "parameters": 55518065792,
+ "bits_per_weight": 5.11849491545053
+}

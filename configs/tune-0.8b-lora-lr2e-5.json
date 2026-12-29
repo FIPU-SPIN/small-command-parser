@@ -1,0 +1,12 @@
+{
+ "run": "tune-0.8b-lora-lr2e-5",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "lora",
+ "lr": 2e-05,
+ "weight_decay": 0.01,
+ "target": "A",
+ "seed": 42,
+ "epochs": 1,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

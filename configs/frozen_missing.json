@@ -1,0 +1,66 @@
+{
+ "signal": "larger",
+ "cut": 0.88,
+ "candidates": {
+  "fit": {
+   "cut": 0.85,
+   "noticed": 86.86,
+   "Dataset": {
+    "noticed": 87.17,
+    "false_alarms": 0.92
+   },
+   "Harder": {
+    "noticed": 86.54,
+    "false_alarms": 0.92
+   }
+  },
+  "agreement": {
+   "cut": 0.6,
+   "noticed": 67.98,
+   "Dataset": {
+    "noticed": 81.59,
+    "false_alarms": 0.99
+   },
+   "Harder": {
+    "noticed": 54.38,
+    "false_alarms": 0.99
+   }
+  },
+  "smaller": {
+   "cut": 0.6,
+   "noticed": 68.0,
+   "Dataset": {
+    "noticed": 81.61,
+    "false_alarms": 0.99
+   },
+   "Harder": {
+    "noticed": 54.38,
+    "false_alarms": 0.99
+   }
+  },
+  "larger": {
+   "cut": 0.88,
+   "noticed": 98.72,
+   "Dataset": {
+    "noticed": 98.79,
+    "false_alarms": 0.71
+   },
+   "Harder": {
+    "noticed": 98.65,
+    "false_alarms": 0.71
+   }
+  },
+  "mean": {
+   "cut": 0.72,
+   "noticed": 78.51,
+   "Dataset": {
+    "noticed": 91.52,
+    "false_alarms": 0.94
+   },
+   "Harder": {
+    "noticed": 65.51,
+    "false_alarms": 0.94
+   }
+  }
+ }
+}

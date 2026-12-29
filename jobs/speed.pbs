@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N distill_speed
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -m n
+# CPU speed, one request at a time. Usage: qsub -v RUNS=<run>+<run>,SPLIT=test,OUT=results/speed jobs/speed.pbs   (trial: LIMIT=5,PASSES=1)
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=""
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+lscpu | grep -E 'Model name|^CPU\(s\)|Thread|NUMA node'
+$PY src/speed.py --runs "$RUNS" --split "$SPLIT" --work "$TMPDIR" --out "$OUT" --passes "${PASSES:-3}" ${LIMIT:+--limit "$LIMIT"}
+echo "[$(date)] finished OK"

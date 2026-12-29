@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+/envs/
+/tools/
+/models/
+/teacher_cache/
+/logs/
+/results/**/outputs.jsonl
+/results/speed/requests.jsonl
+*.gguf
+*.safetensors
+*.log
+*.o[0-9]*

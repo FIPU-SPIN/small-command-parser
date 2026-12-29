@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N distill_names
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=00:45:00
+#PBS -j oe
+#PBS -m n
+# 1,000 new product names for the misspellings experiment. Usage: qsub jobs/names.pbs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+$PY src/names.py
+echo "[$(date)] finished OK"

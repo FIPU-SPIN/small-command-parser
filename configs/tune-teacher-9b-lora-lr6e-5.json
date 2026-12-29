@@ -1,0 +1,12 @@
+{
+ "run": "tune-teacher-9b-lora-lr6e-5",
+ "model": "Qwen/Qwen3.5-9B",
+ "mode": "lora",
+ "lr": 6e-05,
+ "checkpointing": true,
+ "target": "A",
+ "seed": 42,
+ "epochs": 3,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

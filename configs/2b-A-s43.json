@@ -1,0 +1,14 @@
+{
+ "run": "2b-A-s43",
+ "model": "Qwen/Qwen3.5-2B",
+ "mode": "full",
+ "lr": 3e-07,
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "A",
+ "seed": 43,
+ "train_split": "train",
+ "select_split": "val_a"
+}

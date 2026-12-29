@@ -1,0 +1,13 @@
+{
+ "run": "tune-270m-A-1epoch-lr3e-7",
+ "model": "google/gemma-3-270m-it",
+ "mode": "full",
+ "lr": 3e-07,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "A",
+ "seed": 42,
+ "epochs": 1,
+ "train_split": "tune_train",
+ "select_split": "tune"
+}

@@ -1,0 +1,30 @@
+{
+ "inputs": 3820,
+ "seconds": 66.0,
+ "date": "2026-12-25T21:27:10",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "google/gemma-3-270m-it",
+ "mode": "full",
+ "lr": 3e-07,
+ "seed": 42,
+ "run": "tune-270m-A-1epoch-lr3e-7",
+ "target": "A",
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "checkpointing": false,
+ "limit": 0,
+ "train_split": "tune_train",
+ "select_split": "tune",
+ "teacher_cache": "",
+ "temperature": 1.0,
+ "mix": 0.5,
+ "teacher_answers": "",
+ "epoch": 0,
+ "split": "tune"
+}

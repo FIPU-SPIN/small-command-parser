@@ -1,0 +1,19 @@
+{
+ "inputs": 2384,
+ "seconds": 125.1,
+ "date": "2026-12-28T02:07:17",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "Qwen3.5-2B-BF16.gguf",
+ "tokenizer": "Qwen/Qwen3.5-2B",
+ "split": "val_b",
+ "prompt": "few_shot",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 3775.707296,
+ "parameters": 1881825088,
+ "bits_per_weight": 16.051257133627928
+}

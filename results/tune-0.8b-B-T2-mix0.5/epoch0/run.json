@@ -1,0 +1,30 @@
+{
+ "inputs": 3820,
+ "seconds": 112.4,
+ "date": "2026-12-26T00:01:17",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "full",
+ "lr": 1e-06,
+ "seed": 42,
+ "run": "tune-0.8b-B-T2-mix0.5",
+ "target": "B",
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "checkpointing": false,
+ "limit": 0,
+ "train_split": "tune_train",
+ "select_split": "tune",
+ "teacher_cache": "teacher_cache/tune-half-teachers-tune_train.safetensors",
+ "temperature": 2.0,
+ "mix": 0.5,
+ "teacher_answers": "",
+ "epoch": 0,
+ "split": "tune"
+}

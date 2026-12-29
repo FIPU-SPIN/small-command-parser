@@ -1,0 +1,12 @@
+{
+ "run": "teacher-9b-lora-lr2e-5-s43",
+ "model": "Qwen/Qwen3.5-9B",
+ "mode": "lora",
+ "lr": 2e-05,
+ "checkpointing": true,
+ "target": "A",
+ "seed": 43,
+ "epochs": 1,
+ "train_split": "train",
+ "select_split": "val_a"
+}

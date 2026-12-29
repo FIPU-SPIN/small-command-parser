@@ -1,0 +1,17 @@
+{
+ "run": "0.8b-B-s48",
+ "model": "Qwen/Qwen3.5-0.8B",
+ "mode": "full",
+ "lr": 1e-06,
+ "epochs": 1,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.1,
+ "target": "B",
+ "seed": 48,
+ "train_split": "train",
+ "select_split": "val_a",
+ "teacher_cache": "teacher_cache/five-teachers-train.safetensors",
+ "temperature": 1.0,
+ "mix": 0.9
+}

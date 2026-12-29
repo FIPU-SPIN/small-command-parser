@@ -1,0 +1,19 @@
+{
+ "inputs": 2384,
+ "seconds": 221.8,
+ "date": "2026-12-28T01:59:09",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "teacher-9b-lora-lr2e-5-s44.gguf",
+ "tokenizer": "models/teacher-9b-lora-lr2e-5-s44",
+ "split": "val_b",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 17920.694272,
+ "parameters": 8953803264,
+ "bits_per_weight": 16.011693572989365
+}

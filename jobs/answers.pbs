@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N distill_answers
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=05:00:00
+#PBS -j oe
+#PBS -m n
+# Few-shot answers of an untrained teacher to all 38,400 training inputs (targets C and D), kept unfiltered.
+# Usage: qsub -v NAME=<model name>,GGUF=<file in models/gguf>,TOKENIZER=<name or folder> jobs/answers.pbs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) teacher=$NAME"
+OUT="results/teacher-$NAME-few_shot-train"
+[ -e "$OUT/metrics.json" ] && { echo "$OUT already exists"; exit 1; }
+$PY src/evaluate.py --gguf "models/gguf/$GGUF" --tokenizer "$TOKENIZER" --split train --prompt few_shot --out "$OUT" \
+  || { tail -20 "$OUT/server.log"; exit 1; }
+echo "[$(date)] $(wc -l < "$OUT/outputs.jsonl") answers"
+echo "[$(date)] finished OK"

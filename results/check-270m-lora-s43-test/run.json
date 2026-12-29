@@ -1,0 +1,19 @@
+{
+ "inputs": 4800,
+ "seconds": 88.2,
+ "date": "2026-12-28T01:36:05",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "270m-lora-s43.gguf",
+ "tokenizer": "models/270m-lora-s43",
+ "split": "test",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 542.834944,
+ "parameters": 268098176,
+ "bits_per_weight": 16.198094357792275
+}

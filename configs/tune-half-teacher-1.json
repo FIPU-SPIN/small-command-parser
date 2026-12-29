@@ -1,0 +1,12 @@
+{
+ "run": "tune-half-teacher-1",
+ "model": "Qwen/Qwen3.5-9B",
+ "mode": "lora",
+ "lr": 2e-05,
+ "checkpointing": true,
+ "target": "A",
+ "seed": 42,
+ "epochs": 1,
+ "train_split": "tune_train_1",
+ "select_split": "tune"
+}

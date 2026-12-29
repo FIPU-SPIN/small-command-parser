@@ -1,0 +1,41 @@
+#!/bin/bash
+#PBS -N distill_setup
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=64gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -m n
+# Builds this project's own llama.cpp with CUDA and downloads the models.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+nvidia-smi --query-gpu=name,driver_version --format=csv
+$PY -c "import torch; assert torch.cuda.is_available(), 'CUDA is not available'; print('torch', torch.__version__, torch.cuda.get_device_name(0))"
+
+$PY - > logs/download.log 2>&1 <<'PY' &
+from huggingface_hub import snapshot_download
+for repo in ["Qwen/Qwen3.5-9B", "Qwen/Qwen3.5-2B", "Qwen/Qwen3.5-0.8B", "google/gemma-3-270m-it", "Qwen/Qwen4-35B-A3B"]:
+    p = snapshot_download(repo, allow_patterns=["*.json", "*.jinja", "*.safetensors", "*.model", "*.txt", "LICENSE*", "README.md"], max_workers=4)
+    print(repo, "->", p, flush=True)
+PY
+DL=$!
+
+(
+  module load gcc-native/13.2 cuda/12.6
+  export PATH="$PWD/envs/distill/bin:$PATH"  # cmake and ninja
+  # CMake otherwise picks GCC 8.5, which is too old
+  CXX13=$(command -v g++); [ "$($CXX13 -dumpversion)" = 13 ] || { echo "ERROR: need GCC 13, found $CXX13"; exit 1; }
+  SRC=tools/llama.cpp
+  [ -d $SRC ] || git clone --depth 1 --branch b13638 https://github.com/ggml-org/llama.cpp $SRC
+  cmake -S $SRC -B $SRC/build -G Ninja -DCMAKE_C_COMPILER=$(command -v gcc) -DCMAKE_CXX_COMPILER=$CXX13 -DCMAKE_CUDA_HOST_COMPILER=$CXX13 \
+    -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF \
+    -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_WEBUI=OFF -DLLAMA_BUILD_TESTS=OFF
+  cmake --build $SRC/build -j 16 --target llama-server llama-quantize llama-imatrix llama-bench
+)
+LD_LIBRARY_PATH="$LLAMA_LD" "$LLAMA_BIN/llama-server" --version
+echo "[$(date)] build OK"
+
+wait $DL || { echo "ERROR: download failed"; tail -20 logs/download.log; exit 1; }
+tail -2 logs/download.log
+echo "[$(date)] finished OK"

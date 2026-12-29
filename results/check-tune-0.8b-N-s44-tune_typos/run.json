@@ -1,0 +1,19 @@
+{
+ "inputs": 3820,
+ "seconds": 130.7,
+ "date": "2026-12-29T19:28:01",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "tune-0.8b-N-s44.gguf",
+ "tokenizer": "models/tune-0.8b-N-s44",
+ "split": "tune_typos",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 1516.742336,
+ "parameters": 752393024,
+ "bits_per_weight": 16.127128111171857
+}

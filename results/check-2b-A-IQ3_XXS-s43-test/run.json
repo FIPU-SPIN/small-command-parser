@@ -1,0 +1,19 @@
+{
+ "inputs": 4800,
+ "seconds": 173.0,
+ "date": "2026-12-28T20:34:13",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "2b-A-IQ3_XXS-s43.gguf",
+ "tokenizer": "models/2b-A-s43",
+ "split": "test",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 941.3224,
+ "parameters": 1881825088,
+ "bits_per_weight": 4.001742376600731
+}

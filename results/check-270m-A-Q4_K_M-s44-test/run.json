@@ -1,0 +1,19 @@
+{
+ "inputs": 4800,
+ "seconds": 90.7,
+ "date": "2026-12-28T22:09:02",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "270m-A-Q4_K_M-s44.gguf",
+ "tokenizer": "models/270m-A-s44",
+ "split": "test",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 253.119488,
+ "parameters": 268098176,
+ "bits_per_weight": 7.553038719666635
+}

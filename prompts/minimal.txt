@@ -1,0 +1,2 @@
+Extract action, product, and quantity from the retail command.
+Return only JSON: {"action":"","product":"","quantity":0}.

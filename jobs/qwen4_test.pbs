@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N distill_qwen4_test
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -m n
+# Few-shot Qwen4 (the 4-bit file made by jobs/qwen4.pbs) on both test sets.
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+NAME=Qwen4-35B-A3B
+SNAP=$(ls -d "$HF_HOME"/hub/models--Qwen--$NAME/snapshots/*/ | head -1); SNAP=${SNAP%/}
+for S in val_b test; do
+  $PY src/evaluate.py --gguf "models/gguf/$NAME-Q4_K_M.gguf" --tokenizer "$SNAP/tokenizer-compat" --split $S --prompt few_shot \
+    --out "results/baseline-$NAME-Q4_K_M-few_shot-$S"
+done
+echo "[$(date)] finished OK"

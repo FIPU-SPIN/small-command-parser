@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N distill_teacher
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -m n
+# Teacher outputs: probabilities of the fine-tuned 9B (target B) and answers of the few-shot 9B (target C).
+# Usage: qsub -v TEACHER=teacher-9b-lora-s42 jobs/teacher.pbs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname) teacher=$TEACHER"
+SPLITS=${SPLITS:-val_a+train}  # SPLITS=tune+tune_train for the tuning teacher
+for S in ${SPLITS//+/ }; do
+  [ -f "teacher_cache/$TEACHER-$S.safetensors" ] || $PY src/teacher.py --model "models/$TEACHER" --split $S --out "teacher_cache/$TEACHER-$S.safetensors"
+done
+OUT=results/teacher-Qwen3.5-9B-few_shot-train
+[ -f $OUT/metrics.json ] || $PY src/evaluate.py --gguf models/gguf/Qwen3.5-9B-BF16.gguf --tokenizer Qwen/Qwen3.5-9B --split train --prompt few_shot --out $OUT
+echo "[$(date)] finished OK"

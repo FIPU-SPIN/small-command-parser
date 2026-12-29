@@ -1,0 +1,23 @@
+#!/bin/bash
+#PBS -N distill_tests
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=1:mem=120gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -m n
+# The tests that need a GPU, then short end-to-end runs. Everything they save is temporary.
+# qsub -v ONLY_RUNS=1 skips the tests, ONLY_TESTS=1 skips the runs
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit with qsub from the project directory}"
+source jobs/env.sh
+export HF_HUB_OFFLINE=1
+echo "[$(date)] job=$PBS_JOBID host=$(hostname)"
+[ "${ONLY_RUNS:-0}" = 1 ] || $PY -m pytest -q -s -p no:cacheprovider -m gpu
+[ "${ONLY_TESTS:-0}" = 1 ] && { echo "[$(date)] finished OK"; exit 0; }
+export RUN_ROOT="$TMPDIR/runs"
+for C in configs/smoke/*.json; do
+  echo; echo "[$(date)] >>> $C"
+  $PY src/train.py "$C" 2>&1 | grep -vE "it/s|byte/s|INFO:"
+  grep -E '"(best_epoch|training_hours|seconds_per_step|peak_gib)"' "$RUN_ROOT/results/$(basename "$C" .json)/summary.json"
+done
+echo "[$(date)] finished OK"

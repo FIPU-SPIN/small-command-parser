@@ -1,0 +1,19 @@
+{
+ "inputs": 4800,
+ "seconds": 185.9,
+ "date": "2026-12-27T22:20:44",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "2b-lora-s42.gguf",
+ "tokenizer": "models/2b-lora-s42",
+ "split": "test",
+ "prompt": "minimal",
+ "server_args": "",
+ "llama_cpp": "b13638",
+ "file_mb": 3775.706784,
+ "parameters": 1881825088,
+ "bits_per_weight": 16.051254957017555
+}

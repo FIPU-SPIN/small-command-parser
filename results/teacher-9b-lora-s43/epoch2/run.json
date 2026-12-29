@@ -1,0 +1,28 @@
+{
+ "inputs": 2380,
+ "seconds": 217.4,
+ "date": "2026-12-25T05:13:33",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "model": "Qwen/Qwen3.5-9B",
+ "mode": "lora",
+ "lr": 0.0002,
+ "seed": 43,
+ "run": "teacher-9b-lora-s43",
+ "target": "A",
+ "epochs": 3,
+ "batch": 16,
+ "smoothing": 0.0,
+ "weight_decay": 0.01,
+ "checkpointing": true,
+ "limit": 0,
+ "teacher_cache": "",
+ "temperature": 1.0,
+ "mix": 0.5,
+ "teacher_answers": "",
+ "epoch": 2,
+ "split": "val_a"
+}
