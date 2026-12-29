@@ -40,6 +40,8 @@ We compare model size, distillation (learning from the answers or probabilities 
 | `sizes.md`, `speed.md` | accuracy against file size, speed on a CPU |
 | `copied.md` | the lenient score, which also accepts misspellings copied from the command |
 | `product_list.md`, `missing_products.md` | a product list added to the models |
+| `prompted_list.md` | the product list with models that were only prompted |
+| `simple_method.json` | scores and answers of a parser without a language model |
 | `tuning.md`, `qwen4_decision.md` | choice of settings, choice of the second teacher |
 | `<model>-<target>-s<seed>/` | a training run: settings, losses, answers on validation data |
 | `check-<run>-<split>/` | answers of a trained or compressed model on `test`, `val_a`, `val_b` or `tune` |
@@ -62,6 +64,8 @@ pip install -r environments/analysis.txt
 python src/reproduce.py    # scores all saved answers again, makes all reports again and compares them with the saved ones
 python -m pytest -q        # tests of the code; those that need PyTorch are left out if it is not installed
 ```
+
+`python src/check_dataset.py` checks the labels of all 12,000 commands and needs no packages. The parser without a language model needs `environments/simple_method.txt` and runs with `python src/simple_method.py final`.
 
 One report at a time, for example `python src/sizes.py`. The figures are drawn by `python src/figure.py` and `python src/summary.py`.
 

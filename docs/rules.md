@@ -35,6 +35,8 @@ These describe the results. They decide no hypothesis.
 - `copied.md`: the lenient score. On a misspelled command, a wrong product counts as right if it stands in the command letter by letter, the correct name does not, it has as many words as the
   correct name, and action and quantity are right. The strict score stays the main score.
 - The students against the 9B that was only prompted (`summary.md`, section 1).
+- `prompted_list.md`: the product list together with the prompted models.
+- `simple_method.json`: a parser without a language model. Its rules were written down before it was scored (`simple_method_rules.md`).
 
 ## Changes along the way, all before the test sets were opened
 
