@@ -21,7 +21,7 @@ from evaluate import judge, score
 from gate import decide
 
 RESULTS = ROOT / "results"
-PRINTED = {"main": ["compare.py"], "more_seeds": ["more_seeds.py"], "sensitivity": ["sensitivity.py"], "sizes": ["sizes.py"],
+PRINTED = {"main": ["compare.py"], "more_seeds": ["more_seeds.py"], "sensitivity": ["sensitivity.py"], "sizes": ["sizes.py"], "paper_tables": ["paper_tables.py"],
            "speed": ["speed.py", "--report", "results/speed"]}
 WRITTEN = {"product_list": ["product_list.py"], "missing_products": ["missing_products.py"], "copied": ["copied.py"]}
 TEACHERS = [f"results/baseline-{m}-few_shot-val_a" for m in ("Qwen3.5-9B", "Qwen4-35B-A3B-Q4_K_M")]
@@ -82,9 +82,9 @@ def main():
         found = [p for p in pool.imap_unordered(problem, files, chunksize=4) if p]
     print(f"{len(files)} files of saved answers scored again, {len(found)} differ", flush=True)
     with ThreadPoolExecutor(4) as pool:
-        reports = list(pool.map(report_problem, [*PRINTED, *WRITTEN])) + [decision_problem()]
+        reports = list(pool.map(report_problem, [n for n in (*PRINTED, *WRITTEN) if n != "paper_tables"])) + [decision_problem()]
     pictures = {p: p.read_bytes() for p in RESULTS.glob("*.png")}  # drawn again below, but not compared: they depend on the fonts of the computer
-    reports.append(report_problem("summary"))
+    reports += [report_problem("summary"), report_problem("paper_tables")]  # both read other reports, so they come last
     for path, content in pictures.items():
         path.write_bytes(content)
     different = [p for p in reports if p]

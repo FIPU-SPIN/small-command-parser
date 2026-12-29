@@ -178,8 +178,8 @@ def copied_table():
     rows = read_table(ROOT / "results/copied.md", "Comparisons on new products")
     who = lambda r: SIZE[r["Comparison"].split("-")[0]]
     lines = [[f"{who(r)}: {ASKS['H5']}" if r[""] == "H5" else f"{who(r)}: {r[''].replace('No labels: ', '').replace('Student minus', 'trained on labels, minus')}",
-              r["Strict"], r["Second"]] for r in rows if r[""] == "H5" or "No labels" in r[""] or "only prompted" in r[""]]
-    return _table(["Comparison, new products", "Strict score", "Copied misspellings accepted"], lines)
+              r["Strict"], r["Lenient"]] for r in rows if r[""] == "H5" or "No labels" in r[""] or "only prompted" in r[""]]
+    return _table(["Comparison, new products", "Strict score", "Lenient score"], lines)
 
 
 def fill(text, tables):

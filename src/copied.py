@@ -1,4 +1,4 @@
-"""A second score: a misspelled product name copied from the command counts as right. Saved answers only.
+"""The lenient score: a misspelled product name copied from the command counts as right. Saved answers only.
 Rules: docs/rules.md
 
 python src/copied.py      writes results/copied.md
@@ -33,7 +33,7 @@ def accepted(row, tier, text):
 
 
 def both(path, rows):
-    """(strict score, second score) as [commands, tiers]"""
+    """(strict score, lenient score) as [commands, tiers]"""
     lines = [json.loads(x) for x in saved_lines(Path(path) / "outputs.jsonl")]
     if [(x["id"], x["tier"]) for x in lines] != [(r["id"], t) for r in rows for t in TIERS]:
         raise ValueError(f"{Path(path).name} was not made on the same commands")
@@ -55,13 +55,13 @@ def report(root=ROOT):
 
     @lru_cache(None)
     def runs(name, split):
-        """Per seed (strict, second). A prompted model has one run, used for every seed."""
+        """Per seed (strict, lenient). A prompted model has one run, used for every seed."""
         if name in UNTRAINED:
             return [both(Path(root) / f"results/baseline-{name}-few_shot-{split}", rows[split])] * len(SEEDS)
         return [both(folder(f"{name}-s{s}", split, root), rows[split]) for s in SEEDS]
 
-    out = ["# A second score: copied misspellings count as right", "Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. "
-           "Strict: a product name must be spelled correctly. Second: on misspelled commands a damaged name copied whole from the command also counts, if action and "
+    out = ["# Lenient score: copied misspellings count as right", "Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. "
+           "Strict: a product name must be spelled correctly. Lenient: on misspelled commands a damaged name copied whole from the command also counts, if action and "
            "quantity are right. Mean of seeds 42 to 44, one run for models that were only prompted. **Made after the strict scores were seen; decides no hypothesis.**"]
     names = [TEACHER] + [f"{s}-{t}" for s in STUDENTS for t in TARGETS if f"{s}-{t}-s42" in run_names()] + UNTRAINED
     for split, title in (("test", "New products"), ("val_b", "Familiar products")):
@@ -71,7 +71,7 @@ def report(root=ROOT):
             wrong = 100 - a[MISSPELLED]
             share = f"{100 * (b[MISSPELLED] - a[MISSPELLED]) / wrong:.0f}" if wrong else "-"
             lines.append([name + (", only prompted" if name in UNTRAINED else ""), f"{a.mean():.1f}", f"{b.mean():.1f}", f"{a[MISSPELLED]:.1f}", f"{b[MISSPELLED]:.1f}", share])
-        out += [f"## {title} (`{split}`), right answers in %", _table(["Model", "All, strict", "All, second", "Misspelled, strict", "Misspelled, second",
+        out += [f"## {title} (`{split}`), right answers in %", _table(["Model", "All, strict", "All, lenient", "Misspelled, strict", "Misspelled, lenient",
                                                                        "Misspelled errors that are only a copy, %"], lines)]
     for split, title in (("test", "New products"), ("val_b", "Familiar products")):
         products, lines = [r["ground_truth_product"].lower() for r in rows[split]], []
@@ -84,7 +84,7 @@ def report(root=ROOT):
                 cells += [f"{np.mean(diffs):+.2f}", ", ".join(f"{d:+.2f}" for d in diffs), f"{lo:+.2f} to {hi:+.2f}"]
             lines.append([group, f"{a} minus {b}", *cells])
         out += [f"## Comparisons on {title.lower()} (`{split}`), all four kinds of command, points",
-                _table(["", "Comparison", "Strict", "Per seed", "95% by product, seed 42", "Second", "Per seed", "95% by product, seed 42"], lines)]
+                _table(["", "Comparison", "Strict", "Per seed", "95% by product, seed 42", "Lenient", "Per seed", "95% by product, seed 42"], lines)]
     return "\n\n".join(out) + "\n"
 
 

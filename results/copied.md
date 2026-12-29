@@ -1,10 +1,10 @@
-# A second score: copied misspellings count as right
+# Lenient score: copied misspellings count as right
 
-Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. Strict: a product name must be spelled correctly. Second: on misspelled commands a damaged name copied whole from the command also counts, if action and quantity are right. Mean of seeds 42 to 44, one run for models that were only prompted. **Made after the strict scores were seen; decides no hypothesis.**
+Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. Strict: a product name must be spelled correctly. Lenient: on misspelled commands a damaged name copied whole from the command also counts, if action and quantity are right. Mean of seeds 42 to 44, one run for models that were only prompted. **Made after the strict scores were seen; decides no hypothesis.**
 
 ## New products (`test`), right answers in %
 
-| Model | All, strict | All, second | Misspelled, strict | Misspelled, second | Misspelled errors that are only a copy, % |
+| Model | All, strict | All, lenient | Misspelled, strict | Misspelled, lenient | Misspelled errors that are only a copy, % |
 |---|---|---|---|---|---|
 | teacher-9b-lora-lr2e-5 | 96.6 | 96.6 | 93.4 | 93.6 | 2 |
 | 2b-A | 94.0 | 94.2 | 86.9 | 87.3 | 3 |
@@ -29,7 +29,7 @@ Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. Strict: a pr
 
 ## Familiar products (`val_b`), right answers in %
 
-| Model | All, strict | All, second | Misspelled, strict | Misspelled, second | Misspelled errors that are only a copy, % |
+| Model | All, strict | All, lenient | Misspelled, strict | Misspelled, lenient | Misspelled errors that are only a copy, % |
 |---|---|---|---|---|---|
 | teacher-9b-lora-lr2e-5 | 99.9 | 99.9 | 99.6 | 99.6 | 0 |
 | 2b-A | 99.1 | 99.2 | 96.3 | 96.6 | 9 |
@@ -54,7 +54,7 @@ Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. Strict: a pr
 
 ## Comparisons on new products (`test`), all four kinds of command, points
 
-|  | Comparison | Strict | Per seed | 95% by product, seed 42 | Second | Per seed | 95% by product, seed 42 |
+|  | Comparison | Strict | Per seed | 95% by product, seed 42 | Lenient | Per seed | 95% by product, seed 42 |
 |---|---|---|---|---|---|---|---|
 | H1 | 2b-B minus 2b-A | +0.31 | +0.60, +0.81, -0.50 | +0.02 to +1.14 | +0.33 | +0.60, +0.83, -0.46 | +0.02 to +1.14 |
 | H1 | 0.8b-B minus 0.8b-A | +2.88 | +4.31, +0.25, +4.08 | +2.90 to +6.08 | +2.90 | +4.33, +0.27, +4.08 | +2.92 to +6.10 |
@@ -79,7 +79,7 @@ Made by `src/copied.py` from saved answers. Rules: `docs/rules.md`. Strict: a pr
 
 ## Comparisons on familiar products (`val_b`), all four kinds of command, points
 
-|  | Comparison | Strict | Per seed | 95% by product, seed 42 | Second | Per seed | 95% by product, seed 42 |
+|  | Comparison | Strict | Per seed | 95% by product, seed 42 | Lenient | Per seed | 95% by product, seed 42 |
 |---|---|---|---|---|---|---|---|
 | H1 | 2b-B minus 2b-A | -0.25 | -0.34, -0.17, -0.25 | -0.64 to -0.08 | -0.21 | -0.29, -0.08, -0.25 | -0.59 to -0.04 |
 | H1 | 0.8b-B minus 0.8b-A | -0.28 | -0.25, -0.34, -0.25 | -0.58 to +0.08 | -0.20 | -0.13, -0.29, -0.17 | -0.44 to +0.20 |

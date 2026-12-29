@@ -7,8 +7,11 @@ Code, data and results for a study of how small a language model can be and stil
 We compare model size, distillation (learning from the answers or probabilities of larger models), quantization and a product list.
 
 - **Models:** Qwen3.5 9B, 2B and 0.8B, Gemma 3 270M; Qwen4 35B as a second teacher
+- **Dataset:** synthetic, in English
 - **Training data:** 9,600 commands about 250 products, each in four versions: clean, misspelled, conversational and self-correcting
-- **Tests:** 1,200 commands about 176 new products, and 596 commands about familiar products, in the same four versions
+- **Main test:** 1,200 commands about 176 new products, in the same four versions. The sentences are new too: the clean commands follow 269 templates, the training data has 31, and none is in both.
+  So a lower score than on familiar products can come from the products, from the wording or from both
+- **Second test:** 596 commands about familiar products
 - **Formats:** 16-bit, Q8_0, Q4_K_M, IQ3_XXS, and IQ2_M for the 9B, all run with llama.cpp
 
 **Start with [`results/summary.md`](results/summary.md)** for the results. [`docs/rules.md`](docs/rules.md) says which comparisons were fixed before the scores were seen and which came later.
@@ -32,9 +35,10 @@ We compare model size, distillation (learning from the answers or probabilities 
 | Path in `results/` | Content |
 |---|---|
 | `summary.md` | all main results with figures |
+| `paper_tables.md`, `paper/` | tables and figures of the paper |
 | `main.md`, `more_seeds.md`, `sensitivity.md` | 16-bit models: main comparisons, five more seeds, a check added later |
 | `sizes.md`, `speed.md` | accuracy against file size, speed on a CPU |
-| `copied.md` | a second score that accepts misspellings copied from the command |
+| `copied.md` | the lenient score, which also accepts misspellings copied from the command |
 | `product_list.md`, `missing_products.md` | a product list added to the models |
 | `tuning.md`, `qwen4_decision.md` | choice of settings, choice of the second teacher |
 | `<model>-<target>-s<seed>/` | a training run: settings, losses, answers on validation data |
@@ -60,6 +64,9 @@ python -m pytest -q        # tests of the code; those that need PyTorch are left
 ```
 
 One report at a time, for example `python src/sizes.py`. The figures are drawn by `python src/figure.py` and `python src/summary.py`.
+
+For the paper: `python src/paper_tables.py` prints its result tables and some counts from its text, and `python src/paper_figures.py` draws its four figures. They look the same as in the paper if the font
+Arial is installed.
 
 ## Run the experiments again
 
@@ -95,7 +102,10 @@ Trained models and the saved probabilities of the teachers are not included beca
 ## Scoring
 
 An answer is correct only if action, product and quantity all match. Letter case and extra spaces are ignored. Text around the JSON, missing keys and extra keys count as wrong. The rules
-are in `src/scoring.py`.
+are in `src/scoring.py`. The share of correct answers is the exact match rate (EMR), called the strict score where both scores are shown.
+
+The lenient EMR also accepts a misspelled product name on a misspelled command, if it was copied whole from the command and action and quantity are
+correct. It was added after the strict scores were seen, and it decides no comparison (`src/copied.py`).
 
 ## Licence
 

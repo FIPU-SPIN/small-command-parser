@@ -1,6 +1,6 @@
 # What was fixed before the scores were seen, and what came later
 
-The test sets are `test` (1,200 commands about products that are not in the training commands) and `val_b` (596 commands about familiar products). The code refused to score them until
+The test sets are `test` (1,200 commands about products and with sentence templates that are not in the training commands) and `val_b` (596 commands about familiar products). The code refused to score them until
 all planned runs were finished (`check_lock` in `src/main_runs.py`). Settings were chosen on 25 training products that the tuning runs never saw (`data/tuning_products.json`).
 All dates are from December 2026.
 
@@ -32,7 +32,7 @@ applies it to H1, H4 and H5; `main.md` shows their first rule.
 These describe the results. They decide no hypothesis.
 
 - `sensitivity.md`: the main comparisons with all seeds together, grouped by product and by verb.
-- `copied.md`: a second score. On a misspelled command, a wrong product counts as right if it stands in the command letter by letter, the correct name does not, it has as many words as the
+- `copied.md`: the lenient score. On a misspelled command, a wrong product counts as right if it stands in the command letter by letter, the correct name does not, it has as many words as the
   correct name, and action and quantity are right. The strict score stays the main score.
 - The students against the 9B that was only prompted (`summary.md`, section 1).
 

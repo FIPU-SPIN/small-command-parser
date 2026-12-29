@@ -21,8 +21,8 @@ All runs were made from 25 to 29 December 2026. The tables and figures are made 
 
 - **Models:** Qwen3.5 9B (teacher), Qwen3.5 2B, Qwen3.5 0.8B and Gemma 3 270M (students). Qwen4 35B, only prompted and at 4-bit, is a second teacher.
 - **What the students learn from:** the correct labels; labels plus the probabilities of five trained 9B teachers; or only the answers of a teacher that was prompted.
-- **Data:** 9,600 training commands about 250 products, each in four versions: clean, misspelled, conversational and self-correcting. **New products:** 1,200 commands about
-  176 products that are not in the training commands. **Familiar products:** 596 commands about products from training. All in English.
+- **Data:** a synthetic dataset in English. 9,600 training commands about 250 products, each in four versions: clean, misspelled, conversational and self-correcting. **New products:** 1,200 commands about
+  176 products that are not in the training commands, also with new sentence templates, so both differ from training. **Familiar products:** 596 commands about products from training.
 - **Score:** share of answers in which action, product and quantity are all right. Everything runs in llama.cpp. Three seeds per model.
 - **Limits fixed in advance:** at most 2 points below the trained 9B "matches", more than 5 points below "breaks".
 
@@ -109,10 +109,10 @@ three seeds, and a 95% interval over seeds that excludes zero.
 **Without labels** students lose accuracy: learning from the prompted 9B's answers costs the 2B 4.5 and the 270M 4.7 points on average. For the 0.8B it is 1.8, and the sign changes
 between seeds. The loss is on misspelled commands, because the prompted 9B copies the misspelling and the students learn that.
 
-**What depends on the spelling rule.** A product name must be spelled correctly, but the prompt never asks a model to correct spelling. A second score accepts a damaged name that is copied whole
+**What depends on the spelling rule.** A product name must be spelled correctly, but the prompt never asks a model to correct spelling. A lenient score accepts a damaged name that is copied whole
 from a misspelled command, if action and quantity are right. It was made after the strict scores were seen, so it decides no hypothesis:
 
-| Comparison, new products | Strict score | Copied misspellings accepted |
+| Comparison, new products | Strict score | Lenient score |
 |---|---|---|
 | 2B: Qwen4's answers instead of the 9B's | +1.33 | -1.52 |
 | 0.8B: Qwen4's answers instead of the 9B's | +1.37 | -1.35 |
@@ -124,7 +124,7 @@ from a misspelled command, if action and quantity are right. It was made after t
 | 0.8B: trained on labels, minus the 9B only prompted | +1.72 | -2.65 |
 | 270M: trained on labels, minus the 9B only prompted | -7.24 | -11.51 |
 
-- **Qwen4 is not the better teacher under this score.** Its students are ahead only because it corrects spelling more often than the prompted 9B does.
+- **Qwen4 is not the better teacher under the lenient score.** Its students are ahead only because it corrects spelling more often than the prompted 9B does.
 - **The loss without labels on new products comes mostly from copying.** On familiar products labels stay 3.7 to 5.8 points better.
 - **Models trained on labels change by at most 0.2 points,** so H1, H3, H4 and the distance to the trained 9B stay as they are.
 
@@ -274,4 +274,4 @@ nor the product the model wrote (cut-off chosen on tuning data). It was tested b
 
 ## Where the details are
 
-`main.md` (the main comparisons), `more_seeds.md` (five more seeds), `sensitivity.md` (check added afterwards), `sizes.md` (all files), `speed.md` (all timings), `copied.md` (second score), `product_list.md` and `missing_products.md` (section 5), `tuning.md` (choice of settings), `qwen4_decision.md`. The rules fixed in advance are in `docs/rules.md`.
+`main.md` (the main comparisons), `more_seeds.md` (five more seeds), `sensitivity.md` (check added afterwards), `sizes.md` (all files), `speed.md` (all timings), `copied.md` (lenient score), `product_list.md` and `missing_products.md` (section 5), `tuning.md` (choice of settings), `qwen4_decision.md`. The rules fixed in advance are in `docs/rules.md`.

@@ -38,7 +38,7 @@ def test_both_scores(tmp_path):
              '{"action":"add","product":"beef","quantity":4}', "x"]
     lines = [{"id": "a", "tier": t, "text": x, **judge(ROW, t, x)} for t, x in zip(TIERS, texts)]
     (tmp_path / "outputs.jsonl").write_text("\n".join(map(json.dumps, lines)))
-    strict, second = m.both(tmp_path, [ROW])
-    assert strict.tolist() == [[True, False, False, False]] and second.tolist() == [[True, True, False, False]]
+    strict, lenient = m.both(tmp_path, [ROW])
+    assert strict.tolist() == [[True, False, False, False]] and lenient.tolist() == [[True, True, False, False]]
     with pytest.raises(ValueError):
         m.both(tmp_path, [{**ROW, "id": "b"}])
